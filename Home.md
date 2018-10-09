@@ -18,7 +18,8 @@ plt.show()
 # splitting data into training and test set with  test size of 20 percent
 
 iris = datasets.load_iris()
-xtrain,xtest, ytrain, ytest=train_test_split(iris.data, iris.target, test_size=0.2, random_state=0)
+xtrain,xtest, ytrain, ytest=train_test_split(iris.data, iris.target,
+                                             test_size=0.2, random_state=0)
 gnb=GaussianNB()# creating an instance of Naive Bayes
 gnb.fit(xtrain, ytrain)
 expected_outcomes = ytest
