@@ -1,5 +1,6 @@
 Welcome to the LAB2 wiki!
-`import seaborn as sns
+```python
+import seaborn as sns
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 from sklearn import metrics
@@ -23,4 +24,5 @@ gnb.fit(xtrain, ytrain)
 expected_outcomes = ytest
 prediction = gnb.predict(xtest)
 
-print("Accuracy: ", metrics.accuracy_score(expected_outcomes, prediction))`
+print("Accuracy: ", metrics.accuracy_score(expected_outcomes, prediction))
+```
