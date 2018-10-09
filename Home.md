@@ -17,7 +17,8 @@ print('changes: ', change.score(xtest,ytest))
 
 #part D
 """
-Poly Kernel has an accuracy of 96.67% ,RBF kernel has 95.0% accuracy while rbf kernel with change in C and gamma 
-gave a least accuracy of 91.67%. So the polynomial Kernel gives the best fit and better accuracy.
+Poly Kernel has an accuracy of 96.67% ,RBF kernel has 95.0% accuracy while rbf kernel with change
+in C and gamma gave a least accuracy of 91.67%. So the polynomial Kernel gives the best fit and 
+better accuracy.
 """
 ```
