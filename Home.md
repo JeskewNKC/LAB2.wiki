@@ -1,64 +1,48 @@
 Welcome to the LAB2 wiki!
 ```python
-from nltk.corpus import stopwords
-import nltk
-from nltk.stem import WordNetLemmatizer
-from nltk.tokenize import word_tokenize
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
 
-# Text formatting ignoring simple english words 
-stop = stopwords.words('english')
-stop.append("n't")
+X = np.array([[1.0, 1.0],[1.5, 2.0],[3.0, 4.0],[5.0, 7.0],[3.5, 5.0],[4.5, 5.0]])
 
-# Opening and reading file
-f = open('potter.txt')
-raw = f.read()
+kmeans_4 = KMeans(max_iter=100, n_clusters=4, random_state=0)#creates 4 clusters
+kmeans = KMeans(max_iter=100, n_clusters=2, random_state=0)# creates two clusters
+kmeans_4.fit(X) #fitting data for 4 clusters
+kmeans.fit(X) #fitting data for two clusters
+centers = kmeans_4.cluster_centers_
+kcenters=kmeans.cluster_centers_
+labels = kmeans.labels_
+labels_4 = kmeans_4.labels_
+print("K=4 Cluster points: \n",centers)
+print("K=2 Cluster Points: \n",kcenters)
 
-# Tokenizing words in the file
-tokens = nltk.word_tokenize(raw)
 
-# Word formatting, ignores words with less than 3 characters
-tokens = [token for token in tokens if token not in stop]
-tokens = [word for word in tokens if len(word) >= 3]#
-tokens = [word.lower() for word in tokens]
+# colors = ["g.","r.","c.","y."]
+#
+# for i in range(len(X)):
+#     plt.plot(X[i][0], X[i][1], colors[labels[i]], markersize = 10)
+#
+#
+# plt.scatter(kcenters[:, 0],kcenters[:, 1], marker = "x", s=150, linewidths = 5, zorder = 10)
+# plt.title('K=2 Cluster points')
+# plt.legend(kcenters)
+# plt.show()
+#
+# for i in range(len(X)):
+#     plt.plot(X[i][0], X[i][1], colors[labels_4[i]], markersize = 10)
+#
+# plt.scatter(centers[:, 0],centers[:, 1], marker = "x", s=150, linewidths = 5, zorder = 10)
+# plt.title('K=4 Cluster points')
+# plt.legend(centers)
+# plt.show()
 
-# Part a: Lemmatization
-lemmatizer=WordNetLemmatizer()# Creating an instance of WordNetLemmatizer
-print("lemmatized words:")
-for word in tokens:
-    print(word)#print whe words in file
-    print(lemmatizer.lemmatize(word,'v'))#prints the base form of verbs in words file
 
-# Create bigrams
-bgs = nltk.bigrams(tokens)
-
-# compute frequency distribution for all the bigrams in the text
-fdist = nltk.FreqDist(bgs)
-# Selecting and printing the top 5 bigrams
-top_grams2 = sorted(fdist.items(), key=lambda x: x[1], reverse=True)[:5]
-print(top_grams2)
-
-# removing numbers from top_grams using zip and converting to list
-tg = zip(*(top_grams2))
-tg = list(tg)
-bg1 = tg[0]
-print(bg1)
-
-# Creating tokens of sentences in input file
-sent_text = nltk.sent_tokenize(raw)
-sent_text = [word.lower() for word in sent_text]
-
-# array hold sentences that have the top 5 most repeated bigrams
-summary = [] 
-# using set() to prevent getting duplicate sentences that contain one of the top bigrams
-ordered_sent = set() 
- 
-for i in range(4):
-    for sent in sent_text:
-        if bg1[i][0] and bg1[i][1] in word_tokenize(sent):
-            if sent not in ordered_sent:
-                ordered_sent.add(sent)
-                summary.append(sent)
-
-for sent in summary:
-    print (sent.strip('\n').strip('\t'))
+"""
+In Kmeans clustering , data is reassigned/redistributed to the nearest cluster based on the centroid.
+Accuracy is based on how far or how close the data point is from the centroid. The more the number of 
+clusters (Increasing K) the more the number of centroids in that essence leads to shorter distance between datapoint
+and centroid hence more accuracy. For example in this instance with a K=1, we get one cluster point/centroid and the 
+distance between data point and the centroid is much more while using a k=4 it resulted in a smaller distance between 
+the points and the centroid hence more accurate.
 ```
